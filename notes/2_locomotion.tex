@@ -1,0 +1,136 @@
+\documentclass{article}
+\input{../preamble.tex}
+\input{../In_preamble.tex}
+
+\begin{document}
+    \section{Locomotion}
+    Locomotion is defined as physical interaction between the robot and 
+    its environment, and is concerned with interaction forces and the 
+    mechanisms and actuators that generate them.
+
+    the most important issues in locomotion are 
+    \begin{itemize}
+        \item Stability 
+        \item characteristics of contact
+        \begin{itemize}
+            \item Contact point or contact area
+            \item Angle of contact
+            \item Friction
+        \end{itemize}
+        \item Type of environment
+        \begin{itemize}
+            \item Structure
+            \item Medium(water, air, soft or hard ground)
+        \end{itemize}
+    \end{itemize}
+    \subsection{Degree of Freedom(DOF)}
+    The degrees of freedom of a system is the number of parameters of the 
+    system that may vary independently.
+    \begin{itemize}
+        \item Six degree of freedom refers to the freedom of movement of a 
+        rigid body in three dimensional space.
+        \item The body is free to change position as translation in three 
+        perpendicular axes: surge, heave and sway.
+        \item Combined with changes n orientation through rotation about 
+        three perpendicular axes: yaw, pitch and roll.
+    \end{itemize}
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.35\linewidth]{fig/2-1.png}
+        \caption{DOF illustration}
+    \end{figure}
+
+    \subsection{Legged Mobile Robots}
+    Main features of legged mobile robots:
+    \begin{itemize}
+        \item The fewer legs the more complicated becomes locomotion.
+        \item During walking some(usually half) of the legs are lifted.
+        \item For static walking, at least 4(or 6) legs are required.
+    \end{itemize}
+
+    In order to moving, the following requirements should be satisfied
+    \begin{itemize}
+        \item A minimum of two DOFs is required to move a leg forward. 
+        A lift and a swing motion.
+        \item Three DOFs for each leg in most cases.
+        \item \textcolor{red}{4-the DOF for the ankle joint}, can improve 
+        walking and stability, however may increase the complexity of 
+        the design.
+    \end{itemize}
+
+    \subsubsection{Gait}
+    The gait is characterized as the \emph{distinct sequence of lift and 
+    release events} of individual legs. And a event sequence can be 
+    considered as a change from one state to another and back. Therefore 
+    we can calculate the number of possible event sequences $N$ for a 
+    walking machine with $k$ legs is 
+    \[N=(2k-1)!\]
+
+    \begin{eg}
+        Consider a 2 legs robot. 
+
+        With two legs, it can have total four different states
+        \begin{enumerate}
+            \item Both two legs down
+            \item Right leg down left leg up
+            \item Right leg up, left leg down
+            \item Both leg up
+        \end{enumerate}
+
+        So we have the following 6 distinct event sequences
+        \begin{enumerate}
+            \item 121, turning on right leg
+            \item 131, turning on left leg
+            \item 141, hopping with two legs
+            \item 232, walking or running
+            \item 242, hopping right leg
+            \item 343, hopping left leg
+        \end{enumerate}
+    \end{eg}
+
+    There are two different kinds of gaits, one is statically stable, where 
+    body weight is supported by at least three legs(will not fall even if 
+    the robot is not moving), the other is dynamic walking, the robot will 
+    fall if not continuously moving, most natural gaits with 5 legs are dynamic.
+
+    \subsubsection{Energy Efficiency}
+    The cost of transportation comes from the friction in the joints of legged 
+    system and energy dissipated by the foot-ground interaction.
+
+    The efficiency of legged robots is usually lower than wheeled robots, due to 
+    various reasons.
+
+    \subsection{Aerial Mobile Robots}
+    Not important, we skip this chapter.
+
+    \subsection{Wheeled Mobile Robots}
+    Three fundamental characteristics
+    \begin{itemize}
+        \item Stability 
+        \item Maneuverability
+        \item Controllability
+    \end{itemize}
+
+    \subsubsection{Basic Wheel Types}
+    The choice of wheel types affect the above three, there are four types of 
+    wheel
+    \begin{itemize}
+        \item Standard wheel
+        \item Castor wheel 
+        \item Swedish wheel
+        \item Ball or spherical wheel
+    \end{itemize}
+
+    \begin{wrapfigure}{r}{0.3\linewidth}
+        \centering
+        \includegraphics[width=0.5\linewidth]{fig/2-2.png}
+        \caption{(a) Standard wheel, (b) Castor wheel}
+    \end{wrapfigure}
+    For the first two types of wheel, they all have 2 DOFs. The difference between 
+    them is the vertical rotation axis, Castor wheel rotates around an offset 
+    axis, causing a force to be imparted to the robot chassis during steering.
+
+    For the Swedish wheel and Ball wheel, they have three DOFs, meaning they can 
+    spin along any direction.
+\end{document}

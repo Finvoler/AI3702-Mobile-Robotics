@@ -1,0 +1,46 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# ROS build/devel
+proj/final_ws/build/
+proj/final_ws/devel/
+proj/turtle_ws/build/
+proj/turtle_ws/devel/
+
+# Third-party ROS packages (install via apt / clone separately)
+proj/final_ws/src/gazebo_ros_pkgs/
+proj/final_ws/src/teleop_twist_keyboard/
+proj/final_ws/src/turtlebot3/
+proj/final_ws/src/turtlebot3_msgs/
+proj/final_ws/src/turtlebot3_simulations/
+proj/turtle_ws/src/gazebo_ros_pkgs/
+proj/turtle_ws/src/teleop_twist_keyboard/
+proj/turtle_ws/src/turtlebot3/
+proj/turtle_ws/src/turtlebot3_msgs/
+proj/turtle_ws/src/turtlebot3_simulations/
+
+# Large binary assets (videos, toolbox installers, large PDFs, presentations)
+*.mp4
+*.avi
+*.mltbx
+*.tar.xz
+*.tar.gz
+*.zip
+proj/submission/*.pptx
+textbooks/*.pdf
+labs/lab1-kinematics/src.tar.xz
+labs/lab1-kinematics/topic_toturial.tar.xz
+labs/lab1-kinematics/turtle_key_src.tar.xz
+
+# macOS / Windows junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

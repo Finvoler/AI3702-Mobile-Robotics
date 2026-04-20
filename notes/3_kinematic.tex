@@ -1,0 +1,120 @@
+\documentclass{article}
+\input{../preamble.tex}
+\input{../In_preamble.tex}
+
+\begin{document}
+    \section{Kinematic}
+    \subsection{Basic Model}
+    Here we only discuss wheel robot, before we define its 
+    kinematic model, we will illustrate some annotation. 
+
+    As shown in the figure, The axes $X_I$ and $Y_I$ form the 
+    global reference. We choose a point $P$ on the robot chassis 
+    to specify the position of the robot and $X_P$ and $Y_P$ 
+    form the local reference. $\theta$ is the angular difference 
+    between global and local reference.
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.5\linewidth]{fig/3-1.png}
+        \caption{The global and local reference frame}      
+    \end{figure}
+
+    Use $\xi_I$ and $\xi_R$ to represent the pose of the robot 
+    in the global and local reference. 
+    \[\xi=\left[\begin{array}{c}
+        x \\
+        y \\
+        \theta   
+    \end{array}\right]\]
+
+    We use a orthogonal rotation matrix to connects those two 
+    \[\xi_R=R(\theta)\xi_I\]
+    where 
+    \[R(\theta)=\left[
+        \begin{array}{ccc}
+            \cos\theta & \sin\theta & 0 \\
+            -\sin\theta & \cos\theta & 0 \\
+            0 & 0 & 1       
+        \end{array}
+    \right]\]
+
+    How to understand the rotation matrix? Take the first term 
+    of the vector as an example. Given a velocity $(x_I,y_I,\theta)$ 
+    in the global reference, mapping the velocity to the $X_R$ 
+    axis in the local reference, we get 
+    \[x_R=x_I\cos\theta+y_I\sin\theta\]
+    is exactly the first term in the local reference.
+
+    \subsection{Wheel Model}
+    We have discussed the motion of the whole robot above, then we are going 
+    to focus on the motion of individual wheels, the motion of which can be 
+    combined to compute the motion of the whole robot.
+
+    Here are some basic assumption:
+    \begin{itemize}
+        \item The plane of the wheel always remain vertical and in all cases 
+        one single point of contact between the wheel and the ground plane.
+        \item There is no sliding at this single point of contact.
+        \item The wheel undergoes motion only under conditions of pure rolling 
+        and rotation about the vertical axis through the contact point.
+    \end{itemize}
+
+    \subsubsection{Standard Wheel}
+    Consider fixed standard wheel, since the steered wheel is just 
+    a special case of it. By the assumption we have made above, we 
+    need to consider both rolling and sliding constraints.
+
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.5\linewidth]{fig/3-2.png}
+    \end{figure}
+
+    In the local reference, the radius of the wheel is $r$ and the angular 
+    velocity is $\varphi$, therefore the velocity is $r\varphi$. 
+    For the rolling constraint, the velocity along the direction of the wheel 
+    plane equals to $r\varphi$,
+    \[x_R\sin(\alpha+\beta)-y_R\cos(\alpha+\beta)-\theta_R l \cos\beta=r\varphi\]
+    \[\left[
+        \begin{array}{ccc}
+            \sin(\alpha+\beta) & -\cos(\alpha+\beta) & (-l)\cos\beta
+        \end{array}
+    \right]\*\xi_R=r\varphi\]
+
+    For the no sliding constraint, the velocity along the direction orthogonal 
+    to the wheel plane is 0,
+    \[x_R\cos(\alpha+\beta)+y_R\sin(\alpha+\beta)-\theta_R l \sin\beta=0\]
+    \[\left[
+        \begin{array}{ccc}
+            \cos(\alpha+\beta) & \sin(\alpha+\beta) & l\sin\beta
+        \end{array}
+    \right]\*\xi_R = 0\]
+
+    \begin{remark}
+        For the steered stander wheel, the only difference is that 
+        $\beta$ is a function of time.
+    \end{remark}
+
+    \subsubsection{Castor Wheel}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.5\linewidth]{fig/3-3.png}
+    \end{figure}
+
+    The rolling constraint is identical to the standard wheel, however 
+    the sliding constraint is different.
+    \[\left[
+        \begin{array}{ccc}
+            \cos(\alpha+\beta) & \sin(\alpha+\beta) & d+l\sin\beta
+        \end{array}
+    \right]\*\xi_R+\beta d = 0\]
+
+    \subsubsection{Sweadish Wheel}
+    TODO
+
+    \subsubsection{Spherical Wheel}
+    No constraint.
+
+    \subsection{Conclusion}
+    
+\end{document}

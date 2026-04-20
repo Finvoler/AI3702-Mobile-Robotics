@@ -1,0 +1,40 @@
+% theorems
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{thm-restate}
+\usepackage[framemethod=TikZ]{mdframed}
+\mdfsetup{skipabove=1em,skipbelow=0em, innertopmargin=12pt, innerbottommargin=8pt}
+
+% 设置定理样式，名称与内容都为正体
+\theoremstyle{definition}
+
+\declaretheoremstyle[headfont=\bfseries\sffamily, bodyfont=\normalfont,
+	mdframed={
+		nobreak,
+		% backgroundcolor=brown!14,
+		topline=false,
+		rightline=false,
+		leftline=true,
+		bottomline=false,
+		linewidth=2pt,
+		% linecolor=brown!180,
+	}
+]{plainbox}
+
+
+\declaretheorem[numberwithin=section, style=plainbox, name={Definition}]{defi}
+\declaretheorem[numberwithin=section, style=plainbox, name={Law}]{law}
+\declaretheorem[numberwithin=section, style=plainbox, name={Corollary}]{cor}
+
+\declaretheorem[numberwithin=section, style=plainbox, name={Property}]{prt} 
+\declaretheorem[numberwithin=section, style=plainbox, name={Proposition}]{prp} 
+
+\declaretheorem[numberwithin=section, style=plainbox, name={Theorem}]{thm} 
+
+\declaretheorem[numberwithin=section, style=plainbox, name={Lemma}]{lemma}
+
+\declaretheorem[numberwithin=section, style=plainbox,  name={Example}]{eg}
+\declaretheorem[numberwithin=section, style=plainbox, name={remark}]{remark}
+
+\newenvironment{solution}{\begin{proof}[\indent\bf{Solution:}]}{\end{proof}}
+
